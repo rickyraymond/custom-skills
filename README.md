@@ -23,7 +23,7 @@ Copy-Item -Recurse -LiteralPath "./skills/$name" -Destination $target -ErrorActi
 
 ## [Emby API](skills/emby-api/SKILL.md)
 
-The read-only PowerShell 7 helper is configured for my Emby server on the trusted home network. It checks the server name before sending the key. Follow the [connection instructions](skills/emby-api/SKILL.md#connection-and-permissions) to save the key locally under your Windows account. Keep the encrypted XML file out of Git.
+Follow the [connection instructions](skills/emby-api/SKILL.md#connection-and-permissions) to set `EMBY_BASE_URL` and `EMBY_SERVER_NAME` and save your API key locally under your Windows account. The read-only PowerShell 7 helper checks the server name before sending the key. Keep the encrypted XML file out of Git.
 
 > Use $emby-api to list my libraries and count the movies in my collection.
 
