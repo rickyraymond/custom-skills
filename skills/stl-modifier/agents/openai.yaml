@@ -1,0 +1,4 @@
+interface:
+  display_name: "STL Modifier"
+  short_description: "Modify existing STL models for FDM printing"
+  default_prompt: "Use $stl-modifier to inspect this STL and make a reproducible, validated modification for FDM printing."
