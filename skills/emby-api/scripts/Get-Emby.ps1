@@ -12,7 +12,17 @@ param(
     [switch] $All
 )
 $ErrorActionPreference = 'Stop'
-$base = 'http://192.168.0.109:8096/emby'
+$base = ([string]$env:EMBY_BASE_URL).Trim().TrimEnd('/')
+$expectedName = $env:EMBY_SERVER_NAME
+$endpoint = $null
+if (![uri]::TryCreate($base, [UriKind]::Absolute, [ref]$endpoint) -or
+    $endpoint.Scheme -notin 'https','http' -or !$endpoint.Host -or
+    $endpoint.UserInfo -or $endpoint.Query -or $endpoint.Fragment) {
+    throw 'Set EMBY_BASE_URL to the Emby API base URL without credentials, query or fragment.'
+}
+if ([string]::IsNullOrWhiteSpace($expectedName)) {
+    throw 'Set EMBY_SERVER_NAME to the expected Emby server name.'
+}
 $keyFile = Join-Path $HOME 'AppData\Local\Emby-Codex.xml'
 $headers = @{}
 $secret = $null
@@ -32,7 +42,7 @@ function Get-EmbyResponse([string] $Route, [hashtable] $Parameters = @{}) {
         $code = [int]$_.Exception.Response.StatusCode
         if ($code -in 401,403) { throw "Emby denied access (HTTP $code). Check the local key and account permissions." }
         if ($code) { throw "Emby GET $Route failed (HTTP $code)." }
-        throw "Cannot reach LAPDESKTOP for $Route. Check LAN connectivity and sandbox network access."
+        throw "Cannot reach Emby for $Route. Check LAN connectivity and sandbox network access."
     }
 }
 
@@ -62,7 +72,7 @@ if ($UserId) { $options['UserId'] = $UserId }
 if (!(Test-Path -LiteralPath $keyFile -PathType Leaf)) { throw 'Missing Emby-Codex.xml in your Windows Local AppData folder.' }
 try {
     $server = Get-EmbyResponse 'System/Info/Public'
-    if ($server.ServerName -cne 'LAPDESKTOP') { throw 'Unexpected Emby server. Stopped before sending the key.' }
+    if ($server.ServerName -cne $expectedName) { throw 'Unexpected Emby server. Stopped before sending the key.' }
     try {
         $secret = Import-Clixml -LiteralPath $keyFile
         if ($secret -isnot [securestring] -or !$secret.Length) { throw 'Invalid key' }
