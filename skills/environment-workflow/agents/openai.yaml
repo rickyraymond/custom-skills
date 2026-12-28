@@ -1,0 +1,4 @@
+interface:
+  display_name: "Environment Workflow"
+  short_description: "Plan, build and review 3D scenes in Blender and Unreal"
+  default_prompt: "Use $environment-workflow to check this scene against its references and identify the next review step."

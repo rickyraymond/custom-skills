@@ -1,0 +1,4 @@
+interface:
+  display_name: "Emby API"
+  short_description: "Search and audit your local Emby media library"
+  default_prompt: "Use $emby-api to show my library counts and search for a movie."
