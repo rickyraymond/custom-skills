@@ -1,0 +1,4 @@
+interface:
+  display_name: "UE5 UI Workflow"
+  short_description: "Build and review Unreal Engine menus with UMG and CommonUI"
+  default_prompt: "Use $ue5-ui-workflow to review my inventory screen against the project brief and suggest three layouts before implementation."

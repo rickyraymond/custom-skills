@@ -7,10 +7,12 @@ Personal Codex skills. Copy each skill as a complete folder so its relative link
 | [Emby API](skills/emby-api/SKILL.md) | Search the local media library, audit titles and check watch history. |
 | [Environment Workflow](skills/environment-workflow/SKILL.md) | Take a 3D environment from reference matching through scene review and optional engine staging. |
 | [STL Modifier](skills/stl-modifier/SKILL.md) | Edit and validate existing meshes for FDM printing. |
+| [UE5 UI Workflow](skills/ue5-ui-workflow/SKILL.md) | Build UMG and CommonUI screens, compare layouts and check captured results. |
+| [UE5 Texture and Model Workflow](skills/ue5-agentic-texture-model-workflow/SKILL.md) | Plan 3D assets, check PBR materials in Blender and prepare a UE5 import. |
 
 ## Install a skill on Windows
 
-From the repository root, set `$name` to `emby-api`, `environment-workflow` or `stl-modifier`. Run the block once per skill, then restart Codex.
+From the repository root, set `$name` to `emby-api`, `environment-workflow`, `stl-modifier`, `ue5-ui-workflow` or `ue5-agentic-texture-model-workflow`. Run the block once per skill, then restart Codex.
 
 ```powershell
 $name = 'environment-workflow'
@@ -50,3 +52,15 @@ python "$HOME/.codex/skills/stl-modifier/scripts/stl.py" doctor
 Check that `geometry_ready` is `true`. See [runtime setup](skills/stl-modifier/references/runtime.md) for missing dependencies or other platforms.
 
 For a first edit, see the [job configuration guide](skills/stl-modifier/references/configuration.md) and [magnet pocket example](skills/stl-modifier/assets/magnet-pocket.example.json). Choose coordinates from your own model.
+
+## [UE5 UI Workflow](skills/ue5-ui-workflow/README.md)
+
+Copy the complete `skills/ue5-ui-workflow` folder to `Tools/ue5-ui-workflow` in your Unreal project. Follow the linked setup guide for CommonUI, theme generation and the optional local MCP server. Keep screen data and captures in the project.
+
+> Use $ue5-ui-workflow to sketch three inventory layouts and compare how many inputs it takes to equip an item.
+
+## [UE5 Texture and Model Workflow](skills/ue5-agentic-texture-model-workflow/README.md)
+
+Copy `skills/ue5-agentic-texture-model-workflow` to a separate workspace. Run the [setup steps](skills/ue5-agentic-texture-model-workflow/sensei/pipeline/setup.md) from that copy. Start with local assets or a cost estimate. The workflow includes its own [MIT license](skills/ue5-agentic-texture-model-workflow/LICENSE).
+
+> Use $ue5-agentic-texture-model-workflow to plan a weathered valve for a greenhouse scene. Check the materials and scale before exporting to Unreal.

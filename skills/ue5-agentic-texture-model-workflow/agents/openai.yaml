@@ -1,0 +1,4 @@
+interface:
+  display_name: "UE5 Texture and Model Workflow"
+  short_description: "Prepare textured assets in Blender and review them for UE5"
+  default_prompt: "Use $ue5-agentic-texture-model-workflow to plan a textured prop for my Blender scene and list the checks needed before UE5 import. Keep it offline."
