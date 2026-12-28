@@ -1,6 +1,6 @@
 ---
 name: emby-api
-description: Query the user's LAPDESKTOP Emby server with their locally saved API key. Use for Emby library counts, title searches, media audits, watch status, and matching the collection against external lists.
+description: Query the user's Emby server with their locally saved API key. Use for Emby library counts, title searches, media audits, watch status, and matching the collection against external lists.
 ---
 
 # Emby API
@@ -26,6 +26,15 @@ $movies = @(& $emby Items -All -Limit 200 -Query @{
 
 The helper reads the Windows-encrypted SecureString at `$HOME\AppData\Local\Emby-Codex.xml` on this PC. Sandboxed LOCALAPPDATA can point elsewhere. Never display the key, paste it into a URL, copy it into the skill, or ask for it in chat.
 
-The fixed endpoint is `http://192.168.0.109:8096/emby`. Use only on the trusted LAN. HTTP is unencrypted and the public server name check only guards against a mistaken destination. Stop on identity mismatch. If the key is missing or revoked, have the user save a dedicated key in their own Windows PowerShell prompt with `Read-Host 'Emby API Key' -AsSecureString | Export-Clixml "$env:LOCALAPPDATA\Emby-Codex.xml"`.
+Set both variables in the PowerShell session that runs the helper or launches Codex. Replace the examples with your trusted server's API base URL and exact, case-sensitive server name.
+
+```powershell
+$env:EMBY_BASE_URL = 'https://media.example.com/emby'
+$env:EMBY_SERVER_NAME = 'My Emby Server'
+```
+
+Use HTTPS whenever possible. HTTP exposes the key in transit and should only be used on a trusted LAN. The helper checks the public server name before sending the key. This catches configuration mistakes but cannot authenticate the server. Stop on a mismatch.
+
+If the key is missing or revoked, have the user save a dedicated key in their own Windows PowerShell prompt with `Read-Host 'Emby API Key' -AsSecureString | Export-Clixml "$HOME\AppData\Local\Emby-Codex.xml"`.
 
 The helper is read-only. Treat server changes as separate work requiring authorization for the specific change. The API key itself may grant broader access.
